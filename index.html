@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة العزيز</title>
+
+<style>
+  body {
+   
+    color: black;
+    font-family: system-ui, sans-serif;
+    transition: background 0.5s, color 0.5s;
+    margin: 0;
+    padding-top: 30px; /* مساحة للهيدر */
+  }
+
+  /* الهيدر الأبيض */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+   
+    z-index: 1000;
+  }
+
+/* ✅ ميديا كويري لتظبيط الموقع كله على الموبايل */
+/* ✅ ميديا كويري لتظبيط الموقع على الموبايل */
+@media (max-width: 768px) {
+
+  /* نحرك الصورة فوق النص */
+  #rody {
+    display: block !important;
+    width: 80% !important;
+    height: 500px !important;
+    margin: 100px auto 10px auto !important;
+  }
+
+  /* نخلي النصوص واللوجو في النص */
+  #logo1 {
+    display: block !important;
+    margin: 0 auto !important;
+    width: 180px !important;
+    height: auto !important;
+  }
+
+  #id {
+    font-size: 40px !important;
+    text-align: center !important;
+    margin: 10px auto !important;
+    color: black !important;
+  }
+
+  #name {
+    font-size: 70px !important;
+    text-align: center !important;
+    margin: -20px auto !important;
+    color: rgb(225, 225, 26) !important;
+
+  }
+
+  #font {
+    font-size: 22px !important;
+    text-align: center !important;
+    margin: 30px auto 80px auto !important ;
+    width: 350px;
+  }
+
+  /* الهيدر */
+  header {
+    height: 70px !important;
+    justify-content: center !important;
+    padding: 10px !important;
+  }
+
+  .toggle {
+    position: absolute !important;
+    top:20px !important;
+    left: 15px !important;
+    transform: scale(0.9) !important;
+  }
+
+  /* الكروت */
+  .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 20px auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+ h2{
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 50px auto !important;
+   
+    padding: 0 !important;
+  }
+  .card {
+    width: 75% !important;
+  
+    text-align: center !important;
+  }
+  
+
+}
+
+
+  /* الفوتر */
+  .container {
+    padding: 40px 10px !important;
+    text-align: center !important;
+  }
+
+  
+
+
+  #btn2, #btn3, #btn4 {
+    width: 50px !important;
+    height: 50px !important;
+  
+    position: relative !important;
+  }
+
+/* ✅ إصلاح خروج الجزء الأحمر (الفوتر) من الشاشة */
+  footer, .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 auto !important;
+    padding: 40px 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  footer * {
+    max-width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+ html, body {
+    overflow-x: hidden !important;
+  }
+
+  /* ✅ تصحيح الفوتر الأحمر في الموبايل */
+  .container {
+    background-color: #e50000 !important;
+    margin-bottom: 0 !important;
+    padding: 30px 10px !important;
+    
+    width: 100% !important;
+    box-sizing: border-box !important;
+    
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 1050px;
+  }
+
+  #logo12 {
+    width: 320px !important;
+    height: 320px !important;
+margin-bottom: 100px;
+    margin-right: 20 !important;
+  }
+
+  #name2 {
+    font-size: 85px !important;
+ margin-bottom: 100px;
+    text-align: center !important;
+    
+  }
+  
+
+  .white {
+    width: 20% !important;
+    height: 100px !important;
+    
+    background: white !important;
+    border-radius: 10px !important;
+    padding: 15px !important;
+    text-align: center !important;
+    margin-top: 990px;
+  }
+
+  #phone, #fixed {
+    font-size: 18px !important;
+    margin: 8px auto !important;
+    text-align: center !important;
+    width: auto !important;
+  }
+
+  #fixed {
+    display: inline-block !important;
+    margin-top: -250px !important;
+  }
+
+  #btn2{
+    position: relative;
+    height: 50px;
+    width: 50px;
+margin-top: 150px;
+  }
+
+  #text {
+  position: relative;
+    width: 100% !important;
+   font-size: 18px !important;
+
+    margin: 42px auto !important;
+    text-align: center ;
+    margin-top: 500px;
+  }
+
+
+
+  /* الميديا الخاصة بالموبايل */
+
+.kh{
+  margin-top: 30px;
+}
+  /* اللوجو */
+  #logo1 {
+    width: 180px;
+  height: 155px;
+  width: 155px;
+    margin-right: 1195px;
+  }
+
+  /* زر الوضع الليلي */
+  .toggle {
+    position: fixed;
+    top: 20px;
+    left: 300px;
+    width: 85px;
+    height: 40px;
+    background: #f0f0f0;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.5s ease;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+ 
+  }
+
+  .circle {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: #ffcc00;
+    border-radius: 50%;
+    top: 1.5px;
+    left: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.4s ease;
+    
+  }
+
+  .toggle.dark {
+    background: #333;
+   
+  }
+
+  .toggle.dark .circle {
+    left: 45px;
+    background: #444;
+    color: white;
+    
+  }
+
+  /* الصورة */
+  #rody {
+    width: 400px;
+    height: 500px;
+    margin-top: 50px;
+    margin-right: 850px;
+  }
+
+  /* النصوص */
+  #id {
+    font-size: 65px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: -275px;
+    margin-right: 180px;
+    color: #000;
+  }
+
+  #name {
+    color: rgb(225, 225, 26);
+    margin-top: -170px;
+    margin-left: 520px;
+    font-size: 85px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  #font {
+    margin-top: -80px;
+    margin-left: 400px;
+    font-size: 25px;
+    text-align: center;
+    font-weight: 700;
+    color: #000;
+  }
+
+  /* زر واتساب */
+  #btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    transition: 0.4s;
+    z-index: 999999;
+  }
+  #btn2{
+    
+  
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    transition: 0.4s;
+    z-index: 999999;
+}
+  #btn3{
+     bottom: 0px;
+      margin-right: 60px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    transition: 0.4s;
+    z-index: 999999;
+}
+  #btn4{
+    margin-top: 20px;
+    margin-right: 60px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    transition: 0.4s;
+    z-index: 999999;
+}
+
+
+  #btn:hover {
+    transform: scale(1.1);
+  }
+  #btn2:hover {
+    transform: scale(1.1);
+  }
+   #btn3:hover {
+    transform: scale(1.1);
+  }
+   #btn4:hover {
+    transform: scale(1.1);
+  }
+
+
+  /* عنوان المربعات */
+  h2 {
+    margin-top: 300px;
+    margin-bottom: 30px;
+    font-size: 30px;
+    text-align: center;
+        color: rgb(225, 225, 26);
+  }
+
+  /* الشبكة */
+  /* الشبكة */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: 80px auto; /* وسط الصفحة */
+  padding: 0 20px;
+  margin-left: 350px;
+  text-align: center;
+}
+
+
+/* المربعات الحمراء */
+.card {
+  background: #e50000;
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+  font-size: 18px;
+  text-align: center;
+  padding: 40px 15px;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+}
+
+#logo12{
+  height: 375px;
+  width: 375px;
+margin-right: 0px;
+margin-top: -40px;
+}
+#name2{
+   color: rgb(225, 225, 26);
+    margin-top: -150px;
+    margin-left: 0px;
+    font-size: 105px;
+    text-align: center;
+    font-weight: 700;
+  
+      font-family: 'Segoe script',cursive;
+}
+
+.card span {
+  font-size: 50px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+  width: 300px;
+  height: 90px;
+  border-radius: 20px;
+  text-align: center;
+
+}
+
+.card:hover {
+  background: #ff1f1f;
+  transform: translateY(-5px);
+}
+
+#phone{
+  text-align: center;
+font-size: 25px;
+font-weight: 700;
+margin-right: -180px;
+padding-top: -25px;
+  
+}
+#fixed1{
+  color: rgb(0, 0, 0);
+  height: 30px;
+  width: 150px;
+  margin-right: 75px;
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: 700;
+ border-radius: 5px;
+text-decoration: none;
+text-align: center;
+background: rgb(225, 225, 26);
+
+}
+a{
+  text-decoration: none;
+  color: black;
+}
+#fixed1:hover{
+      transform: scale(1.1) ;
+      transition: 0.5s ease;
+}
+#text{
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 25px;
+  width: 800px;
+margin-right: -210px;
+margin-top: -440px;
+ 
+}
+
+/* للموبايل */
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #fff;
+      direction: rtl;
+      text-align: center;
+    }
+    h1 {
+       color: rgb(225, 225, 26);
+      margin-top: 30px;
+      font-size: 28px;
+    }
+    .courses-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 10px;
+    }
+    .course-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .course-card:hover { transform: translateY(-5px); }
+    .course-image {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    .course-content { padding: 15px; }
+    .course-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .buttons a {
+      flex: 1;
+      text-decoration: none;
+      color: #fff;
+      padding: 10px 0;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .green { background: #009444; }
+    .green:hover { background: #007a38; }
+    .red { background: #d91c1c; }
+    .red:hover { background: #b51515; }
+    .purple { background: #009444;; }
+    .purple:hover { background: #007a38; }
+    @media (max-width: 768px) {
+      .card { display: block; text-align: center; }
+      .card span{text-align: center; margin-right: -5px; }
+
+    }
+
+
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background-color: #ffffff; /* نفس الأحمر */
+    color: #fff;
+    text-align: center;
+  }
+
+  /* اللوجو + كلمة العزيز */
+
+  header img {
+    width: 70px;
+    display: block;
+    margin: 0 auto 10px auto;
+  }
+
+   h3 {
+      color: #ffeb3b;
+    font-size: 58px;
+  margin-bottom: -100px;
+    font-weight: bold;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  /* الصندوق الأبيض */
+  .phone-box {
+    background-color: #fff;
+    color: #000;
+    display: inline-block;
+    padding: 20px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin: 150px 0; /* مسافة 20px فوق وتحت */
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 150px;
+    height: 60px;
+      text-align: center;
+  }
+
+  .phone-box span {
+    position: relative;
+    background-color: #ffeb3b;
+      text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: -20px;
+   margin-right: 15px;
+  }
+#sp{
+  display: flex;
+  margin-top: 10px;
+  height: 30px;
+  text-align: center;
+  margin-left: 20px;
+}
+  /* أيقونات السوشيال */
+  .socials {
+    margin: -160px 0;
+    font-size: 88px;
+  }
+
+  .socials a {
+    margin: 0 10px;
+    display: inline-block;
+    font-size: 50px;
+  }
+
+  .socials img {
+    width: 40px;
+    vertical-align: middle;
+    transition: transform 0.3s;
+  }
+
+  .socials img:hover {
+    transform: scale(1.1);
+  }
+
+  p {
+  
+    font-size: 24px;
+   width: 752px;
+    margin-top: 200px;
+   margin-right: 370px;
+  }
+  .alot{
+    background: #e50000;
+    height: 600px;
+    margin-top: 100px;
+   
+  }
+
+  /* موبايل */
+  @media (max-width: 600px) {
+    header img {
+      width: 60px;
+    }
+
+    
+
+    .phone-box {
+     background-color: #fff;
+    color: #000;
+    display: inline-block;
+    padding: 20px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin: 150px 0; /* مسافة 20px فوق وتحت */
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 150px;
+    height: 60px;
+      text-align: center;
+    }
+     p {
+  
+    font-size: 24px;
+   width: 352px;
+    margin-top: 200px;
+   margin-right:20px;
+  }
+
+    .socials img {
+      width: 35px;
+    }
+  }
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="abstract-open-book-sun-logo-vector-26089315.png" id="logo1" alt="شعار">
+  <div class="toggle" id="modeToggle">
+    <div class="circle">☀</div>
+  </div>
+</header>
+
+<img src="https://tpworkshop-eg.com/wp-content/uploads/2024/12/Untitled-design-83-e1734013933979.webp" id="rody" alt="صورة">
+<p id="id">منصة</p>
+<p id="name">العزيز</p>
+<p id="font">منصة متكاملة بها كل ما يحتاجه الطالب ليتفوق</p>
+
+<!-- زرار الواتساب -->
+<a href="https://wa.me/201013917562" target="_blank">
+  <img src="whatsapp-icon-logo-svgrepo-com (1).svg" id="btn" alt="واتساب">
+</a>
+
+<h2>ليه تشترك معانا؟</h2>
+
+<div class="grid">
+  <div class="card"><span>1</span> مجتمع طلابي ضخم </div>
+  <div class="card"><span>2</span> تحديث مستمر حسب المنهج </div>
+  <div class="card"><span>3</span> محتوى كامل ومنظم </div>
+  <div class="card"><span>4</span> اختبارات مستمرة </div>
+  <div class="card"><span>5</span> مرونة كاملة في المذاكرة </div>
+  <div class="card"><span>6</span> تمارين تفاعلية </div>
+  <div class="card"><span>7</span> فيديوهات برسومات توضيحية </div>
+  <div class="card"><span>8</span> شرح مبسط ومفهوم </div>
+</div>
+
+
+<h1>كورسات التاريخ للمرحلة الابتدائيه و الإعدادية</h1>
+  <div class="courses-container">
+
+
+<!-- كورس 2 -->
+    <div class="course-card">
+      <img src="1.jpg" alt=" كورس التاريخ للصف الرابع الابتدائي "  class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف الرابع الابتدائي</div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="green">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+
+<!-- كورس 5 -->
+    <div class="course-card">
+      <img src="1.jpg" alt="كورس التاريخ للصف الخامس الابتدائي " class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف الخامس الابتدائي </div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="green">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+<!-- كورس 6 -->
+    <div class="course-card">
+      <img src="1.jpg" alt="كورس التاريخ للصف السادس الابتدائي " class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف السادس الابتدائي </div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="green">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- كورس 7 -->
+    <div class="course-card">
+      <img src="1.jpg" alt="كورس التاريخ للصف الأول الإعدادي" class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف الأول الإعدادي</div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="green">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- كورس 8 -->
+    <div class="course-card">
+      <img src="1.jpg" alt="كورس التاريخ للصف الثاني الإعدادي" class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف الثاني الإعدادي</div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="purple">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- كورس 9 -->
+    <div class="course-card">
+      <img src="1.jpg" alt="كورس التاريخ للصف الثالث الإعدادي" class="course-image">
+      <div class="course-content">
+        <div class="course-title">كورس التاريخ للصف الثالث الإعدادي</div>
+        <div class="price">السعر: 150 جنيه</div>
+        <div class="buttons">
+          <a href="index (3).html" class="green">الدخول للكورس</a>
+          <a href="https://wa.me/201013917562" class="red">الإشتراك في الكورس!</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+<div class="alot">
+
+    <h3>العزيز</h3>
+ 
+
+  <div class="phone-box">
+    <div>رقم الهاتف:</div>
+    <span id="sp">01013917562</span>
+  </div>
+
+  <div class="socials">
+    <a href="https://youtube.com/@elazizacademy25?si=AsTw1luxhi4D9i6t"><img src="youtube.png" alt="YouTube"></a>
+    <a href="https://www.tiktok.com/@rodainaabdelaziz1?_t=ZS-90bufHLHXlv&_r=1"><img src="tik-tok.png" alt="TikTok"></a>
+    <a href="https://www.facebook.com/share/1Vg3Qknkf2/?mibextid=wwXIfr"><img src="icons8-facebook-48.png" alt="Facebook"></a>
+  </div>
+
+  <p>
+    تم صنع هذه المنصة بهدف تهيئة الطالب
+    لكامل جوانب الابتدائي والإعدادي
+  </p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+  const toggle = document.getElementById("modeToggle");
+  const circle = toggle.querySelector(".circle");
+
+  toggle.addEventListener("click", () => {
+    toggle.classList.toggle("dark");
+
+    if (toggle.classList.contains("dark")) {
+      document.body.style.backgroundColor = "#121212";
+      
+        document.querySelector("header").style.backgroundColor = "#121212";
+            document.getElementById('id').style.color="white";
+            document.getElementById('font').style.color="white";
+      circle.textContent = "🌙";
+    } else {
+      document.body.style.backgroundColor = "white";
+      document.body.style.color = "black";
+        document.querySelector("header").style.backgroundColor = "white";
+        document.getElementById('id').style.color="black";
+            document.getElementById('font').style.color="black";
+      circle.textContent = "☀";
+    }
+  });
+</script>
+
+</body>
+</html>

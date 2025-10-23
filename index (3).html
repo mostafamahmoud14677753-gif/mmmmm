@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كورسات المعلمة رودينا عبد العزيز</title>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f8f8f8; margin: 0; direction: rtl; text-align: center; }
+    h1 { margin-top: 20px; color: #333; }
+    .login-section, .admin-section { max-width: 700px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    input, button { width: 90%; padding: 10px; margin: 8px 0; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+    button { background: #009444; color: white; border: none; cursor: pointer; }
+    button:hover { background: #007a38; }
+    .courses-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+    .course-card { background: #fff; border-radius: 10px; width: 300px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.3s ease; }
+    .course-card:hover { transform: translateY(-5px); }
+    .course-image { width: 100%; height: 270px; object-fit: cover; }
+    .course-content { padding: 15px; text-align: right; direction: rtl; }
+    .course-title { font-weight: bold; font-size: 18px; margin-bottom: 8px; color: #333; }
+    .price { color: #444; margin-bottom: 10px; }
+    .buttons { display:flex; gap:10px; }
+    .buttons a, .buttons button { flex:1; text-decoration:none; color:#fff; padding:8px 0; border-radius:5px; font-weight:bold; font-size:14px; }
+    .green { background:#009444; } 
+    .red { background:#d91c1c; }
+    .video-list { display:none; text-align:right; padding:10px; }
+    video { width:100%; border-radius:10px; margin-top:10px; }
+    @media(max-width:768px){ .course-card{ width:90%; } .course-content{ text-align:center; } }
+  </style>
+</head>
+<body>
+  <h1>لوحة تحكم المعلمة رودينا عبد العزيز</h1>
+
+  <div class="login-section" id="loginSection">
+    <h2>تسجيل الدخول</h2>
+    <input type="password" id="passwordInput" placeholder="ادخلي كلمة السر">
+    <button onclick="checkPassword()">دخول</button>
+  </div>
+
+  <div class="admin-section" id="adminSection" style="display:none;">
+    <h2>مرحبًا أستاذة رودينا 💚</h2>
+
+    <h3>➕ إضافة كورس جديد</h3>
+    <input type="text" id="courseTitle" placeholder="اسم الكورس">
+    <input type="number" id="coursePrice" placeholder="السعر بالجنيه">
+    <input type="url" id="courseLink" placeholder="رابط الاشتراك أو الدفع">
+    <input type="url" id="courseImage" placeholder="رابط صورة الكورس (من Google Drive)">
+    <input type="text" id="coursePassword" placeholder="كلمة مرور الكورس">
+    <button onclick="addCourse()">إضافة الكورس</button>
+
+    <h3>🎬 إضافة فيديو داخل كورس</h3>
+    <input type="text" id="videoCourseTitle" placeholder="اسم الكورس بالضبط">
+    <input type="text" id="videoTitle" placeholder="عنوان الفيديو">
+    <input type="url" id="videoURL" placeholder="رابط الفيديو (من Google Drive)">
+    <button onclick="addVideo()">إضافة الفيديو</button>
+
+    <h3>🗑 حذف كورس</h3>
+    <input type="text" id="deleteCourseTitle" placeholder="اسم الكورس بالضبط">
+    <button onclick="deleteCourse()">حذف الكورس</button>
+  </div>
+
+  <h2 style="margin-top:40px;">📚 الكورسات</h2>
+  <div class="courses-container" id="coursesContainer"></div>
+
+<script>
+// ✅ استخدمي رابط النشر الحالي والنشط لديكِ:
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAubXsRLWB5m12WUpl_N-UWnUzdt9i5-1m2fLsdhjRZp8i8-GAR85JOaDX8ngOVMlatw/exec";
+
+
+async function checkPassword(){
+  const inputPassword = document.getElementById('passwordInput').value.trim();
+  
+  if (!inputPassword) {
+      alert("الرجاء إدخال كلمة السر");
+      return;
+  }
+  
+  try {
+      // إرسال كلمة السر إلى السكريبت للتحقق (أكثر أماناً)
+      const res = await fetch(SCRIPT_URL + "?action=checkAdmin&password=" + encodeURIComponent(inputPassword));
+      
+      // تم تصحيح الخطأ البرمجي هنا (استخدام الـ backticks)
+      if (!res.ok) {
+           throw new Error(`HTTP error! status: ${res.status}`);
+      }
+      
+      const data = await res.json();
+      
+      if (data.ok) {
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('adminSection').style.display = 'block';
+          alert("تم تسجيل الدخول بنجاح ✅");
+      } else {
+          alert("كلمة السر غير صحيحة ❌");
+      }
+  } catch(e) {
+      console.error(e);
+      alert("حدث خطأ في الاتصال بالخادم. (تأكدي من نشر السكريبت بشكل صحيح)");
+  }
+}
+
+async function loadData(){
+  try{
+    const res = await fetch(SCRIPT_URL + "?action=getCourses");
+    const data = await res.json();
+    const container = document.getElementById('coursesContainer');
+    container.innerHTML = "";
+    // إذا كانت الاستجابة خطأ CORS، فقد تكون البيانات مصفوفة فارغة أو خطأ
+    if(data && data.error){
+       container.innerHTML="<p>حدث خطأ في جلب الكورسات: " + data.error + "</p>";
+       return;
+    }
+    
+    if(!Array.isArray(data) || data.length === 0){
+      container.innerHTML = "<p>لا توجد كورسات حالياً.</p>";
+      return;
+    }
+    data.forEach(displayCourse);
+  }catch(e){
+    console.error(e);
+    // هذا الخطأ عادةً ما يظهر بسبب CORS، الحل هو النشر الصحيح
+    document.getElementById('coursesContainer').innerHTML="<p>حدث خطأ في جلب الكورسات. (يرجى التأكد من نشر السكريبت)</p>";
+  }
+}
+
+function driveImageToViewURL(url){
+  try{
+    if(!url) return url;
+    if(url.includes("drive.google.com")){
+      let id = "";
+      if(url.includes("/file/d/")) {
+        const m = url.match(/\/d\/(.*?)\//);
+        id = m ? m[1] : "";
+      } else {
+        const m2 = url.match(/id=([^&]+)/);
+        id = m2 ? m2[1] : "";
+      }
+      if (id) return "https://drive.google.com/uc?export=view&id=" + id;
+    }
+  }catch(e){ /* ignore */ }
+  return url;
+}
+
+async function addCourse(){
+  const title=document.getElementById('courseTitle').value.trim();
+  const price=document.getElementById('coursePrice').value.trim();
+  const link=document.getElementById('courseLink').value.trim();
+  const password=document.getElementById('coursePassword').value.trim();
+  let image=document.getElementById('courseImage').value.trim();
+  if(!title || !price || !link || !password || !image){ alert("املئي جميع بيانات الكورس 📝"); return;}
+  image = driveImageToViewURL(image);
+
+  try{
+    const res = await fetch(SCRIPT_URL+"?action=addCourse",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({title,price,link,password,image})
+    });
+    const data = await res.json();
+    if(data && data.ok){ alert("تمت إضافة الكورس ✅"); clearCourseFields(); loadData(); }
+    else alert("حدث خطأ: "+(data && data.msg ? data.msg : JSON.stringify(data)));
+  }catch(e){console.error(e); alert("حدث خطأ أثناء إضافة الكورس");}
+}
+
+function clearCourseFields(){
+  ['courseTitle','coursePrice','courseLink','coursePassword','courseImage'].forEach(id=>document.getElementById(id).value='');
+}
+
+async function addVideo(){
+  const title=document.getElementById('videoCourseTitle').value.trim();
+  const videoTitle=document.getElementById('videoTitle').value.trim();
+  const videoURL=document.getElementById('videoURL').value.trim();
+  if(!title || !videoTitle || !videoURL){ alert("املئي جميع خانات الفيديو 🎥"); return;}
+  try{
+    const payload = {title,videoTitle,videoURL};
+    const res = await fetch(SCRIPT_URL+"?action=addVideo",{
+      method:"POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if(json && json.ok){ alert("تمت إضافة الفيديو ✅"); ['videoCourseTitle','videoTitle','videoURL'].forEach(id=>document.getElementById(id).value=''); loadData();}
+    else alert("خطأ: "+(json && json.msg ? json.msg : JSON.stringify(json)));
+  }catch(e){console.error(e); alert("حدث خطأ أثناء إضافة الفيديو");}
+}
+
+
+async function deleteCourse() {
+  const title = document.getElementById('deleteCourseTitle').value.trim();
+  if (!title) return alert("اكتبي اسم الكورس للحذف 🗑");
+  try {
+    const res = await fetch(SCRIPT_URL + "?action=deleteCourse", {
+      method: "POST",
+      body: JSON.stringify({ title })
+    });
+    const json = await res.json();
+    if (json.ok) {
+      alert("تم حذف الكورس ✅");
+      document.getElementById('deleteCourseTitle').value = '';
+      loadData();
+    } else {
+      alert("خطأ: " + (json.msg || ''));
+    }
+  } catch(e) {
+    console.error(e);
+    alert("حدث خطأ أثناء حذف الكورس");
+  }
+}
+
+function safeIdFromTitle(title){
+  return (title||'').replace(/\s+/g,'-').replace(/[^a-zA-Z0-9\-]/g,'');
+}
+
+function escapeHtml(s){ if(!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function displayCourse(course){
+  const container=document.getElementById('coursesContainer');
+  const safeId = safeIdFromTitle(course.title);
+  const image = course.image ? escapeHtml(course.image) : '';
+  const link = course.link ? escapeHtml(course.link) : '#';
+  const titleEsc = escapeHtml(course.title || "بدون اسم");
+  const priceEsc = escapeHtml(course.price || "0");
+
+  const html = `
+  <div class="course-card" id="card-${safeId}">
+    <img src="${image}" class="course-image" alt="${titleEsc}" onerror="this.src='https://via.placeholder.com/600x400?text=No+Image'">
+    <div class="course-content">
+      <div class="course-title">${titleEsc}</div>
+      <div class="price">السعر: ${priceEsc} جنيه</div>
+      <div class="buttons">
+        <button class="green" onclick="openCourse('${encodeURIComponent(course.title)}')">الدخول للكورس</button>
+        <a href="${link}" target="_blank" class="red">الاشتراك</a>
+      </div>
+      <div class="video-list" id="videos-${safeId}"></div>
+    </div>
+  </div>`;
+  container.insertAdjacentHTML('beforeend', html);
+}
+
+async function openCourse(encodedTitle){
+  const title = decodeURIComponent(encodedTitle);
+  const password = prompt("من فضلك أدخلي كلمة مرور الكورس:");
+  if(password===null) return;
+  try{
+    const res = await fetch(SCRIPT_URL + "?action=getCourse&title=" + encodeURIComponent(title));
+    const course = await res.json();
+    if(!course || course.error) return alert("الكورس مش موجود");
+    if(password !== course.password){
+      return alert("كلمة المرور خاطئة");
+    }
+    const safeId = safeIdFromTitle(course.title || '');
+    const list = document.getElementById('videos-' + safeId);
+    if(!list) return alert("تعذر العثور على مكان عرض الفيديوهات.");
+    if(list.style.display === 'block'){
+      list.style.display = 'none';
+      return;
+    }
+    list.style.display = 'block';
+    list.innerHTML = "<h4>قائمة الفيديوهات:</h4>";
+    const videos = Array.isArray(course.videos) ? course.videos : [];
+    if(videos.length === 0){
+      list.innerHTML += "<p>لا توجد فيديوهات حتى الآن.</p>";
+      return;
+    }
+    videos.forEach(v => {
+      const vTitle = escapeHtml(v.title || v.videoTitle || 'فيديو');
+      let vURL = v.url || v.videoURL || v.video || '';
+      const isVideoFile = /\.(mp4|webm|ogg)(\?|$)/i.test(vURL);
+      if(isVideoFile){
+        list.innerHTML += `<div style="margin-bottom:12px; text-align:right;"><strong>${vTitle}</strong>
+          <video controls src="${escapeHtml(vURL)}"></video></div>`;
+      } else {
+        list.innerHTML += `<div style="margin-bottom:12px; text-align:right;"><strong>${vTitle}</strong>
+          <div><a href="${escapeHtml(vURL)}" target="_blank">فتح الفيديو في نافذة جديدة</a></div></div>`;
+      }
+    });
+  }catch(e){ console.error(e); alert("حدث خطأ عند جلب بيانات الكورس"); }
+}
+
+window.addEventListener('DOMContentLoaded', loadData);
+</script>
+
+</body>
+</html>
